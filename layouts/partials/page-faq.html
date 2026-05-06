@@ -1,0 +1,50 @@
+<section class="faq-hero" aria-labelledby="faq-h1">
+  <div class="wrap faq-hero-inner">
+    <span class="mile-marker">[ MM 00 / FREQUENTLY ASKED QUESTIONS ]</span>
+    <h1 id="faq-h1" class="stencil">
+      <span class="hero-line-1">Detour FAQ.</span>
+      <span class="hero-line-2">No upsell, no detour.</span>
+    </h1>
+    <p class="lede">{{ site.Data.faq.page_lede }}</p>
+    <nav class="faq-toc" aria-label="FAQ sections">
+      {{ range site.Data.faq.sections }}
+        <a href="#{{ .id }}" class="faq-toc__link">{{ .title }}</a>
+      {{ end }}
+    </nav>
+  </div>
+  <div class="hazard-bar" aria-hidden="true"></div>
+</section>
+
+{{ range site.Data.faq.sections }}
+<section class="faq-block" id="{{ .id }}" aria-labelledby="{{ .id }}-h">
+  <div class="wrap">
+    <span class="mile-marker">{{ .marker }}</span>
+    <h2 id="{{ .id }}-h" class="stencil">{{ .title }}</h2>
+    <div class="faq-list">
+      {{ range .questions }}
+        <article class="faq-item">
+          <h3 class="faq-q">{{ .q | safeHTML }}</h3>
+          <div class="faq-a">
+            <p>{{ .a | safeHTML }}</p>
+          </div>
+        </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<section class="faq-outro" aria-labelledby="faq-outro-h">
+  <div class="wrap faq-outro-inner">
+    <span class="mile-marker mile-marker-light">[ END OF FAQ / WHAT NEXT ]</span>
+    <h2 id="faq-outro-h" class="stencil">Question not answered above?</h2>
+    <p class="lede">File an issue on GitHub for plugin questions, or reach out to Centreville Tech for paid support and custom WordPress work.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="{{ site.Params.githubURL }}/issues" rel="noopener">
+        Open a GitHub issue
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 L17 7 M9 7 H17 V15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="/centreville-tech/">Hire Centreville Tech</a>
+    </div>
+  </div>
+</section>

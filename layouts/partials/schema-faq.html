@@ -1,0 +1,40 @@
+{{- $allQs := slice -}}
+{{- range site.Data.faq.sections -}}
+  {{- range .questions -}}
+    {{- $allQs = $allQs | append . -}}
+  {{- end -}}
+{{- end -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "{{ .Permalink }}#faqpage",
+  "url": "{{ .Permalink }}",
+  "name": "{{ .Title }}",
+  "description": "{{ .Params.description }}",
+  "inLanguage": "en-US",
+  "datePublished": "2026-05-05",
+  "dateModified": "{{ now.Format "2006-01-02" }}",
+  "isPartOf": { "@id": "{{ site.BaseURL }}#website" },
+  "publisher": { "@id": "{{ site.Params.org.url }}#organization" },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Detour",
+    "applicationCategory": "WebApplication",
+    "operatingSystem": "WordPress"
+  },
+  "mainEntity": [
+    {{- range $i, $q := $allQs -}}
+      {{- if $i -}},{{- end -}}
+      {
+        "@type": "Question",
+        "name": {{ printf "%q" $q.q | safeJS }},
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": {{ printf "%q" $q.a | safeJS }}
+        }
+      }
+    {{- end -}}
+  ]
+}
+</script>

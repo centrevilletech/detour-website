@@ -1,0 +1,22 @@
+---
+title: "Detour - Free WordPress 404 Plugin That Reroutes Lost Traffic"
+description: "Free, open-source WordPress 404 plugin that catches every dead link and reroutes the visitor to a page that converts. Per-URL routing rules. 410 Gone support. 404 logs that scale past a million rows. No telemetry, no upsells, no premium tier. GPL-2.0-or-later. A clean alternative to All 404 Redirect to Homepage, with a fork-aware drop-in migration."
+slug: ""
+url: "/"
+type: "home"
+layout: "index"
+keywords:
+  - "WordPress 404 plugin"
+  - "404 redirect WordPress"
+  - "WordPress 404 redirect plugin"
+  - "free WordPress redirect plugin"
+  - "broken link recovery WordPress"
+  - "WordPress 410 Gone"
+  - "WordPress 404 logging plugin"
+  - "All 404 Redirect to Homepage alternative"
+  - "Redirection plugin alternative"
+  - "open source WordPress plugin"
+  - "GPL WordPress redirect plugin"
+  - "Detour plugin"
+  - "Centreville Tech"
+---

@@ -1,0 +1,54 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "{{ site.BaseURL }}#detour-plugin",
+  "name": "Detour",
+  "alternateName": ["Detour for WordPress", "Detour 404 Plugin"],
+  "applicationCategory": "WebApplication",
+  "applicationSubCategory": "WordPress Plugin",
+  "operatingSystem": "WordPress 5.0+, PHP 7.4+",
+  "url": "{{ site.BaseURL }}",
+  "downloadUrl": "{{ site.Params.githubURL }}",
+  "codeRepository": "{{ site.Params.githubURL }}",
+  "softwareVersion": "1.0",
+  "datePublished": "2026-05-05",
+  "dateModified": "{{ now.Format "2006-01-02" }}",
+  "description": "Detour is a free, open-source WordPress plugin that intercepts 404 errors, redirects lost visitors to a destination that converts, and logs every broken link to an indexed table that scales past a million rows. A drop-in fork of All 404 Redirect to Homepage with the bundled ad code, premium nags, and outbound backlinks removed. GPL-2.0-or-later, no telemetry.",
+  "abstract": "Free open-source WordPress 404 redirect and recovery plugin. Per-URL rules, five HTTP status codes including 410 Gone, indexed million-row 404 logging, no telemetry, GPL-2.0-or-later.",
+  "keywords": "WordPress 404 plugin, WordPress redirect plugin, 410 Gone WordPress, broken link recovery, free WordPress plugin, GPL WordPress plugin, Detour, All 404 Redirect to Homepage fork",
+  "softwareRequirements": "WordPress 5.0+, PHP 7.4+, MySQL 5.7+ or MariaDB 10.5+",
+  "license": "{{ site.Params.licenseURL }}",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "{{ site.Params.githubURL }}"
+  },
+  "author": { "@id": "{{ site.Params.org.url }}#organization" },
+  "publisher": { "@id": "{{ site.Params.org.url }}#organization" },
+  "maintainer": { "@id": "{{ site.Params.org.url }}#organization" },
+  "isBasedOn": {
+    "@type": "SoftwareApplication",
+    "name": "All 404 Redirect to Homepage",
+    "url": "https://wordpress.org/plugins/all-404-redirect-to-homepage/",
+    "author": { "@type": "Organization", "name": "wp-buy" },
+    "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
+  },
+  "featureList": [
+    "Per-URL routing rules with exact, prefix and regex matching",
+    "301, 302, 307, 308 redirects and 410 Gone responses",
+    "Site-wide fallback for unmatched 404s",
+    "One-click rule creation directly from the 404 log",
+    "Sortable hit history with per-IP deduplication",
+    "Indexed counters that scale past one million rows",
+    "Weekly email reports of broken-URL trends",
+    "Missing-image fallback for gif, jpg and png",
+    "Admin bar widget showing redirect metrics",
+    "Multisite compatible",
+    "No telemetry, no outbound traffic, no upsells"
+  ]
+}
+</script>

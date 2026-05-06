@@ -1,0 +1,124 @@
+page_title: "Detour FAQ - Free WordPress 404 Plugin Questions Answered"
+page_description: "Frequently asked questions about Detour, the free open-source WordPress 404 redirect plugin. Compared to Redirection, 404page, Yoast SEO Premium, Rank Math, and All 404 Redirect to Homepage. Performance, privacy, compatibility, and migration covered."
+page_lede: "Plain answers about what Detour does, how it compares to other WordPress 404 and redirect plugins, what it requires, and what it will not do. If your question is not here, file an issue on GitHub."
+sections:
+  - id: basics
+    marker: "[ MM 01 / THE BASICS ]"
+    title: "The basics"
+    questions:
+      - q: "What is Detour?"
+        a: "Detour is a free, open-source WordPress plugin that catches 404 (Not Found) errors and routes lost visitors to a destination that converts. It also writes every 404 to an indexed log so you can find and fix the broken URLs systematically."
+
+      - q: "Is Detour free?"
+        a: "Yes. Detour is licensed GPL-2.0-or-later. There is no paid tier, no upgrade nag, no telemetry, and no affiliate or backlink injection. The full source is on GitHub at <a href='https://github.com/centrevilletech/detour' rel='noopener'>github.com/centrevilletech/detour</a>."
+
+      - q: "What are the system requirements?"
+        a: "WordPress 5.0 or later. PHP 7.4 or later, tested through 8.3. MySQL 5.7+ or MariaDB 10.5+. Detour uses <code>BINARY(16)</code> generated columns for fast URL hash lookups, which is why the modern database minimums are required."
+
+      - q: "What features does Detour ship with?"
+        a: "Per-URL routing rules with three match types (exact, prefix with optional <code>{path}</code> substitution, and regex). Five HTTP status codes (301, 302, 307, 308, and 410 Gone). A site-wide fallback for unmatched 404s. One-click rule creation directly from the live 404 log. Sortable hit history with per-IP deduplication. Indexed counters that scale past a million rows. Optional weekly email reports of broken-URL trends. A missing-image fallback for <code>.gif</code>, <code>.jpg</code>, and <code>.png</code> requests. An admin-bar widget showing redirect metrics."
+
+      - q: "How do I install Detour?"
+        a: "Upload the <code>detour</code> folder to <code>wp-content/plugins/</code> on your WordPress site (or install the zip from the GitHub release), activate it from the Plugins screen, and configure the fallback destination under <strong>Settings &rarr; Detour</strong>. Database tables and indexes provision themselves on first activation."
+
+  - id: comparisons
+    marker: "[ MM 02 / DETOUR VS OTHER PLUGINS ]"
+    title: "Detour vs other WordPress 404 and redirect plugins"
+    questions:
+      - q: "How is Detour different from the Redirection plugin?"
+        a: "Redirection is the most popular general-purpose WordPress redirect plugin, free and well maintained. It is excellent for URL-to-URL redirects with regex. Detour is built specifically for 404 recovery: it ships with a site-wide fallback for unmatched 404s, an indexed counter that scales past a million rows without a full-table filesort, and one-click promotion of any real 404 hit into a routing rule. Use Redirection if your priority is general redirect management. Use Detour if your priority is catching dead-end traffic and triaging broken links at scale."
+
+      - q: "How is Detour different from \"All 404 Redirect to Homepage\"?"
+        a: "Detour is a fork of <a href='https://wordpress.org/plugins/all-404-redirect-to-homepage/' rel='noopener'>All 404 Redirect to Homepage</a> by wp-buy, released under the same GPL-2.0-or-later license. The fork removed bundled commercial JavaScript that was redistributed without a license, removed upsell banners and \"Upgrade\" admin notices, removed outbound backlinks injected into email digests, and removed dead code paths and broken helpers. It added a real per-URL rules engine, a <code>BINARY(16)</code> URL hash column with an indexed counter, object-cache-backed lookups, and throttled <code>.htaccess</code> writes. It is drop-in compatible: same table name, same option keys, same stored data layout."
+
+      - q: "How is Detour different from the 404page plugin?"
+        a: "404page replaces the default WordPress 404 template with a chosen page. Detour does that too via the site-wide fallback, plus it logs every miss to an indexed table, supports per-URL rules with three match types, and returns the right HTTP status code per rule, including 410 Gone for content that should stay deleted. 404page does not log misses or support per-URL routing."
+
+      - q: "How is Detour different from Yoast SEO Premium redirects?"
+        a: "Yoast SEO Premium includes a redirects manager, but the feature is paywalled behind the Premium subscription. Detour is free, GPL-2.0-or-later, and focused exclusively on 404 recovery and routing. If you already pay for Yoast Premium and want one tool for everything, use Yoast. If you want a free, focused tool that scales to a million 404 hits without a paid upgrade, use Detour."
+
+      - q: "How is Detour different from Rank Math redirections?"
+        a: "Rank Math has a built-in redirections module in its free tier. It is a competent general-purpose redirect manager. Detour is narrower in scope: it focuses on 404 interception, logging, and recovery, with a counter that handles million-row tables without a filesort. The two coexist on the same site if you want both general redirect management and 404 triage."
+
+      - q: "Is Detour an alternative to the Redirection plugin?"
+        a: "For 404 recovery specifically, yes. Redirection is broader (a full redirect manager). Detour is sharper (focused on 404s with logging at scale). Sites that lose traffic to dead-end URLs rather than to URL changes will see more value from Detour. The two can also run together if you want both."
+
+      - q: "Can I install Detour alongside another redirect plugin?"
+        a: "Yes. Most general-purpose redirect plugins handle URL-to-URL redirects but do not log per-URL hit counts at scale. Run Detour for 404 triage and the other plugin for general redirect management if you need both."
+
+  - id: performance
+    marker: "[ MM 03 / PERFORMANCE & SCALE ]"
+    title: "Performance and scale"
+    questions:
+      - q: "Will Detour slow my WordPress site down?"
+        a: "No. The 404 path uses a <code>BINARY(16)</code> URL hash column with an indexed equality lookup, plus object-cache-backed lookups for prefix and regex rules. The <code>.htaccess</code> check is throttled to once every 24 hours via a transient instead of running on every admin pageview, which was an issue in the upstream plugin."
+
+      - q: "Can Detour handle a 404 log with a million entries?"
+        a: "Yes. The schema includes a <code>BINARY(16)</code> URL hash column and a count index so admin \"sort by hits\" no longer triggers a full-table filesort. Detour has been tested past one million rows."
+
+      - q: "Does Detour add any background processes or cron jobs?"
+        a: "Only the optional weekly email report runs on cron. The redirect path itself is synchronous and runs inside the normal 404 request handler, not on a background worker."
+
+  - id: privacy
+    marker: "[ MM 04 / PRIVACY & DATA ]"
+    title: "Privacy and data"
+    questions:
+      - q: "Does Detour collect telemetry or send data to a third party?"
+        a: "No. Detour makes no outbound HTTP requests for analytics, telemetry, license checks, plugin update phone-home, or upsell content. The only optional outbound traffic is the weekly email report you choose to send to yourself."
+
+      - q: "Does Detour log IP addresses?"
+        a: "The plugin records hits per URL with per-IP deduplication so a single visitor reloading a broken page does not inflate the counters. IPs are stored locally in the log table for that purpose. They are not transmitted anywhere outside your site."
+
+      - q: "Does Detour put backlinks in my emails or admin pages?"
+        a: "No. The upstream plugin's outbound backlink injection in email digests, the \"More Plugins\" admin link, and the \"Upgrade\" notices were all removed in the fork. Detour adds nothing visible to your customers or your admins beyond the plugin itself."
+
+  - id: compatibility
+    marker: "[ MM 05 / COMPATIBILITY ]"
+    title: "Compatibility"
+    questions:
+      - q: "Does Detour work with my caching plugin?"
+        a: "It should. The plugin's logic runs on the 404 request path, which most caching plugins do not page-cache. If you do cache 404 responses (uncommon), clear your page cache after configuring Detour so the new redirects take effect."
+
+      - q: "Does Detour work with WordPress multisite?"
+        a: "Yes. The plugin uses the per-site <code>$wpdb-&gt;prefix</code> so each site in a multisite network has its own log table and rules table."
+
+      - q: "Can I write rules with regex?"
+        a: "Yes. Detour supports three match types: exact URL match, prefix match with optional <code>{path}</code> substitution into the destination, and full regex. Pick the simplest match type that gets the job done."
+
+      - q: "Does Detour work with HTTPS, HSTS, and CDNs?"
+        a: "Yes. Detour does not care about the transport layer. It runs inside WordPress on the request that has already been resolved as a 404. Behind a CDN, make sure the CDN is forwarding the 404 origin response to the visitor rather than caching its own 404 page."
+
+  - id: status-codes
+    marker: "[ MM 06 / STATUS CODES & MIGRATION ]"
+    title: "Status codes and migration"
+    questions:
+      - q: "What HTTP status codes does Detour support?"
+        a: "Five: 301 (permanent redirect), 302 (temporary), 307 (temporary, preserve method), 308 (permanent, preserve method), and 410 Gone for content that should stay deleted and de-indexed by search engines."
+
+      - q: "When should I use 410 Gone instead of a 301 redirect?"
+        a: "Use 410 Gone when the page is intentionally and permanently deleted and you do not want it in search results anymore. Search engines de-index 410 URLs faster than they drop 404s, and a 410 is more honest than redirecting a deleted URL to an unrelated page just to avoid the dead end."
+
+      - q: "How do I migrate from \"All 404 Redirect to Homepage\"?"
+        a: "Install Detour over the original. The table name <code>{$prefix}redirects_404</code> and the option keys <code>p404_redirect_options</code> and <code>options-404-redirect-group</code> are unchanged, so your existing settings and 404 history carry over without any migration step. The new rules engine adds one additional table; nothing in the upstream layout was renamed or moved."
+
+      - q: "How do I migrate from a different redirect plugin?"
+        a: "Detour does not auto-import rules from unrelated plugins. Either keep the existing plugin running for URL-to-URL redirects and let Detour handle 404 triage, or export rules from the old plugin and recreate them in Detour using the matching match type (exact, prefix, or regex)."
+
+  - id: about
+    marker: "[ MM 07 / ABOUT THE PROJECT ]"
+    title: "About this site and the project"
+    questions:
+      - q: "Why is this site built in Hugo and not WordPress?"
+        a: "Right tool for the job. We build with WordPress, Hugo, Astro, and other stacks depending on what the problem actually needs. A two-page marketing site for an open-source plugin does not need a CMS, a database, a server runtime, or a login screen. Hugo gives us a static site that loads fast, deploys cheap, and has zero attack surface beyond the rendered HTML and SVG. As Dr. Ian Malcolm put it in <em>Jurassic Park</em>: <q>Your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.</q> Just because we can build everything in WordPress does not mean we should. We use WordPress where WordPress earns its keep. We use Hugo where Hugo earns its."
+
+      - q: "Who built Detour and who maintains it?"
+        a: "Detour is built and maintained by <a href='https://centrevilletech.com' rel='noopener'>Centreville Tech LLC</a>, an engineering shop based in Centreville, Alabama. The plugin came out of production work on client WordPress sites where the original plugin's bundled ad code, premium nags, and table layout were costing real money. The fork went public on the same GPL-2.0-or-later license that let us start in the first place."
+
+      - q: "How do I report a bug?"
+        a: "Open an issue on the <a href='https://github.com/centrevilletech/detour/issues' rel='noopener'>GitHub repository</a>. Include your WordPress version, your PHP version, the plugin version, and the URL pattern that misbehaved."
+
+      - q: "How do I contribute?"
+        a: "Pull requests on GitHub. The project is GPL-2.0-or-later. There is no contributor license agreement to sign."
+
+      - q: "Where can I get paid support or custom WordPress work?"
+        a: "<a href='/centreville-tech/'>Centreville Tech</a> handles paid support, custom plugin development, performance work, and integrations. The first call is free and the slide deck is optional."

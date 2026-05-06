@@ -1,0 +1,46 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "{{ site.BaseURL }}#install-howto",
+  "name": "How to install Detour for WordPress",
+  "description": "Three-step install guide for the Detour WordPress 404 plugin. Upload, activate, and configure.",
+  "totalTime": "PT4M",
+  "estimatedCost": {
+    "@type": "MonetaryAmount",
+    "currency": "USD",
+    "value": "0"
+  },
+  "supply": [
+    { "@type": "HowToSupply", "name": "WordPress 5.0 or later" },
+    { "@type": "HowToSupply", "name": "PHP 7.4 or later" },
+    { "@type": "HowToSupply", "name": "MySQL 5.7+ or MariaDB 10.5+" }
+  ],
+  "tool": [
+    { "@type": "HowToTool", "name": "WordPress admin access" }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Upload",
+      "text": "Upload the detour folder to wp-content/plugins/ on your WordPress site, or install the zip from the GitHub release.",
+      "url": "{{ site.BaseURL }}#install"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Activate",
+      "text": "Activate Detour from the Plugins screen. Database tables and indexes provision themselves on first run.",
+      "url": "{{ site.BaseURL }}#install"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Configure",
+      "text": "Open Settings then Detour, set your fallback destination, and start adding routing rules. The 404 log fills immediately.",
+      "url": "{{ site.BaseURL }}#install"
+    }
+  ]
+}
+</script>

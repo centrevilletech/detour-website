@@ -1,0 +1,30 @@
+<section class="legal-hero" aria-labelledby="legal-h1">
+  <div class="wrap legal-hero-inner">
+    <span class="mile-marker">[ MILE END / LEGAL ]</span>
+    <h1 id="legal-h1" class="stencil">{{ .Title }}</h1>
+    {{ with .Params.lede }}<p class="lede">{{ . }}</p>{{ end }}
+    {{ with .Params.effectiveDate }}<p class="legal-meta">Effective: {{ . }}</p>{{ end }}
+  </div>
+  <div class="hazard-bar" aria-hidden="true"></div>
+</section>
+
+<section class="legal-body">
+  <div class="wrap">
+    <article class="legal-prose">
+      {{ .Content }}
+    </article>
+    <nav class="legal-related" aria-label="Related pages">
+      <h2 class="legal-related__title">Read next</h2>
+      <ul>
+        {{ if eq .File.BaseFileName "privacy" }}
+          <li><a href="/terms/">Terms and Conditions</a> for what governs your use of this site and the plugin.</li>
+        {{ else }}
+          <li><a href="/privacy/">Privacy Policy</a> for what we and our analytics partners collect.</li>
+        {{ end }}
+        <li><a href="/faq/">FAQ</a> for technical answers about Detour.</li>
+        <li><a href="/">Detour home</a> if you arrived here by accident.</li>
+        <li><a href="/centreville-tech/">Centreville Tech services</a> if you need paid WordPress engineering.</li>
+      </ul>
+    </nav>
+  </div>
+</section>

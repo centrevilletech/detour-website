@@ -1,0 +1,22 @@
+# Hugo build output
+/public/
+/resources/
+.hugo_build.lock
+
+# Hugo modules
+/.hugo_modules/
+go.sum
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log

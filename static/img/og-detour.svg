@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <pattern id="hazard" patternUnits="userSpaceOnUse" width="44" height="44" patternTransform="rotate(45)">
+      <rect width="22" height="44" fill="#111"/>
+      <rect x="22" width="22" height="44" fill="#FFC72C"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#E8E5DE"/>
+  <rect y="0" width="1200" height="44" fill="url(#hazard)"/>
+  <rect y="586" width="1200" height="44" fill="url(#hazard)"/>
+  <g transform="translate(80,140)">
+    <polygon points="240,0 480,240 240,480 0,240" fill="#F26522" stroke="#111" stroke-width="10"/>
+    <text x="240" y="220" text-anchor="middle" font-family="'Stardos Stencil', Impact, sans-serif" font-size="84" font-weight="700" fill="#111">DETOUR</text>
+    <text x="240" y="290" text-anchor="middle" font-family="'Oswald', sans-serif" font-size="28" letter-spacing="6" fill="#111">WORDPRESS PLUGIN</text>
+  </g>
+  <g transform="translate(640,170)">
+    <text x="0" y="60" font-family="'Stardos Stencil', Impact, sans-serif" font-size="72" font-weight="700" fill="#111">CATCH EVERY 404.</text>
+    <text x="0" y="150" font-family="'Stardos Stencil', Impact, sans-serif" font-size="72" font-weight="700" fill="#F26522" stroke="#111" stroke-width="2">REROUTE TO REVENUE.</text>
+    <text x="0" y="240" font-family="'IBM Plex Sans', sans-serif" font-size="28" fill="#111">Open source. GPL-2.0-or-later.</text>
+    <text x="0" y="280" font-family="'IBM Plex Sans', sans-serif" font-size="28" fill="#111">Built by Centreville Tech.</text>
+    <g transform="translate(0,320)">
+      <rect width="380" height="70" fill="#111"/>
+      <text x="190" y="46" text-anchor="middle" font-family="'Oswald', sans-serif" font-size="26" letter-spacing="6" fill="#FFC72C">GET IT ON GITHUB</text>
+    </g>
+  </g>
+</svg>

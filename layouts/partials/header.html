@@ -1,0 +1,15 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" role="banner">
+  <div class="wrap header-row">
+    <a href="/" class="brand" aria-label="Detour home">
+      <span class="brand-word">DETOUR</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/" {{ if .IsHome }}aria-current="page"{{ end }}>The Plugin</a>
+      <a href="/faq/" {{ if eq .File.BaseFileName "faq" }}aria-current="page"{{ end }}>FAQ</a>
+      <a href="/centreville-tech/" {{ if eq .File.BaseFileName "centreville-tech" }}aria-current="page"{{ end }}>Built by Centreville Tech</a>
+      <a class="nav-cta" href="{{ site.Params.githubURL }}" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="hazard-bar" aria-hidden="true"></div>
+</header>

@@ -1,0 +1,94 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "{{ site.Params.org.url }}#professionalservice",
+  "name": "{{ site.Params.org.legalName }}",
+  "alternateName": "{{ site.Params.org.name }}",
+  "url": "{{ site.Params.org.url }}",
+  "email": "{{ site.Params.org.email }}",
+  "telephone": "{{ site.Params.org.phone }}",
+  "image": "{{ site.BaseURL }}img/og-detour.svg",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "{{ site.Params.org.streetAddress }}",
+    "addressLocality": "{{ site.Params.org.addressLocality }}",
+    "addressRegion": "{{ site.Params.org.addressRegion }}",
+    "postalCode": "{{ site.Params.org.postalCode }}",
+    "addressCountry": "{{ site.Params.org.addressCountry }}"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "United States"
+  },
+  "serviceType": [
+    "Enterprise WordPress Development",
+    "WordPress Plugin Development",
+    "Marketing Engineering",
+    "Custom Software Development",
+    "API and EDI Integration",
+    "Private Network Deployment",
+    "Mobile App Development"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Centreville Tech Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Enterprise WordPress Development and Maintenance",
+          "description": "Custom themes and plugins, performance hardening, security, and 24/7 maintenance for sites that have to stay up."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Marketing Engineering",
+          "description": "Landing pages, conversion tracking, SEO, analytics pipelines, and purpose-built plugins like Detour."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Custom Software Development",
+          "description": "Internal tools and SaaS products built for the way your business actually works."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "API and EDI Integration",
+          "description": "Connect your systems, automate your workflows, reduce manual risk."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Private Network Deployment",
+          "description": "Private LTE and 5G builds for industrial and rural sites."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Mobile App Development",
+          "description": "Native and cross-platform mobile apps wired to your existing backend."
+        }
+      }
+    ]
+  },
+  "founder": "Centreville Tech LLC",
+  "foundingDate": "{{ site.Params.org.foundingDate }}",
+  "sameAs": [
+    "https://github.com/centrevilletech"
+  ]
+}
+</script>

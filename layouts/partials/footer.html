@@ -1,0 +1,38 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-divider" aria-hidden="true"></div>
+  <div class="wrap footer-grid">
+    <div class="foot-col">
+      <div class="foot-mark">
+        <span>DETOUR</span>
+      </div>
+      <p class="foot-pitch">{{ site.Params.tagline }}</p>
+      <p class="foot-license">Licensed {{ site.Params.licenseName }}. Free forever.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Plugin</h4>
+      <ul>
+        <li><a href="/faq/">Frequently asked questions</a></li>
+        <li><a href="{{ site.Params.githubURL }}" rel="noopener">Source on GitHub</a></li>
+        <li><a href="{{ site.Params.githubURL }}#installation" rel="noopener">Install guide</a></li>
+        <li><a href="{{ site.Params.githubURL }}/issues" rel="noopener">Report a bug</a></li>
+        <li><a href="{{ site.Params.licenseURL }}" rel="noopener">License</a></li>
+      </ul>
+    </div>
+    <div class="foot-col foot-col-built">
+      <h4>Built by</h4>
+      <p class="built-by-line">Made with <span class="built-heart" aria-label="love">&#x2764;&#xFE0F;</span> in Alabama by <a href="https://centrevilletech.com" rel="noopener">Centreville Tech</a>'s own <a href="https://joshlambert.xyz" rel="noopener">Josh Lambert</a>, with coffee and Claude.</p>
+      <p class="built-by-foot"><a href="/centreville-tech/">Hire Centreville Tech &rarr;</a></p>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>&copy; {{ now.Year }} {{ site.Params.org.legalName }}. All rights reserved.</span>
+    <span class="foot-legal">
+      <a href="/privacy/">Privacy</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/terms/">Terms</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/faq/">FAQ</a>
+    </span>
+    <span class="mile">[ END OF ROUTE ]</span>
+  </div>
+</footer>

@@ -1,0 +1,24 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "{{ site.Params.org.url }}#organization",
+  "name": "{{ site.Params.org.legalName }}",
+  "alternateName": "{{ site.Params.org.name }}",
+  "url": "{{ site.Params.org.url }}",
+  "email": "{{ site.Params.org.email }}",
+  "telephone": "{{ site.Params.org.phone }}",
+  "foundingDate": "{{ site.Params.org.foundingDate }}",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "{{ site.Params.org.streetAddress }}",
+    "addressLocality": "{{ site.Params.org.addressLocality }}",
+    "addressRegion": "{{ site.Params.org.addressRegion }}",
+    "postalCode": "{{ site.Params.org.postalCode }}",
+    "addressCountry": "{{ site.Params.org.addressCountry }}"
+  },
+  "sameAs": [
+    "https://github.com/centrevilletech"
+  ]
+}
+</script>

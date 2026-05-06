@@ -1,0 +1,49 @@
+baseURL = "https://detourwp.com/"
+languageCode = "en-us"
+title = "Detour - WordPress 404 Recovery Plugin"
+enableRobotsTXT = true
+enableGitInfo = false
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  description = "Detour is an open-source WordPress plugin that catches every 404 and routes lost visitors to pages that convert. Built by Centreville Tech."
+  ogImage = "/img/og-detour.svg"
+  twitter = ""
+  githubURL = "https://github.com/centrevilletech/detour"
+  licenseName = "GPL-2.0-or-later"
+  licenseURL = "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
+  tagline = "Catch every 404 and route lost visitors to a destination that converts."
+  googleAnalyticsID = "G-TP3LDF3QSZ"
+
+  [params.org]
+    name = "Centreville Tech"
+    legalName = "Centreville Tech LLC"
+    url = "https://centrevilletech.com"
+    email = "hello@centrevilletech.com"
+    phone = "+1-205-928-5046"
+    streetAddress = "38 Court Square West"
+    addressLocality = "Centreville"
+    addressRegion = "AL"
+    postalCode = "35042"
+    addressCountry = "US"
+    foundingDate = "2015"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    style = "github-dark"
+    noClasses = false
+
+[outputs]
+  home = ["HTML"]
+  page = ["HTML"]
+
+[permalinks]
+  page = "/:slug/"
+
+[sitemap]
+  changefreq = "monthly"
+  priority = 0.7
+  filename = "sitemap.xml"

@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{- if eq .File.BaseFileName "centreville-tech" -}}
+{{ partial "page-centreville-tech.html" . }}
+{{- else if eq .File.BaseFileName "faq" -}}
+{{ partial "page-faq.html" . }}
+{{- else if or (eq .File.BaseFileName "privacy") (eq .File.BaseFileName "terms") -}}
+{{ partial "page-legal.html" . }}
+{{- else -}}
+<article class="prose wrap">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</article>
+{{- end -}}
+{{ end }}
