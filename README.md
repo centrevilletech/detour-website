@@ -1,8 +1,16 @@
 # Detour Website
 
-Marketing site for the [Detour WordPress plugin](https://github.com/centrevilletech/detour). Static site built with [Hugo](https://gohugo.io/), no theme, no framework. Hand-rolled HTML, CSS, and SVG with a road-construction visual identity.
+Marketing site for the [Detour WordPress plugin](https://github.com/centrevilletech/detour) at [detourwp.com](https://detourwp.com/). Static site built with [Hugo](https://gohugo.io/). No theme, no framework, no runtime dependencies. Hand-rolled HTML, CSS, and SVG with a road-construction visual identity.
 
-Two pages: the Detour landing page (`/`) and the Centreville Tech services page (`/centreville-tech/`).
+## Pages
+
+| URL                  | What it is                                                          |
+| -------------------- | ------------------------------------------------------------------- |
+| `/`                  | Detour plugin landing page (problem, solution, features, install)   |
+| `/faq/`              | 31 questions across 7 categories, plugin comparisons, project meta  |
+| `/centreville-tech/` | Centreville Tech services page (paid WordPress and marketing work)  |
+| `/privacy/`          | Privacy policy (Google Analytics 4, Search Console, Google Fonts)   |
+| `/terms/`            | Terms and conditions (AS IS, GPL, governing law: Alabama)           |
 
 ## Local development
 
@@ -18,57 +26,89 @@ Then open <http://127.0.0.1:1313/>.
 hugo --minify
 ```
 
-Output is written to `public/`.
+Output is written to `public/`. Sitemap and robots.txt are generated automatically.
 
 ## Project layout
 
 ```
 .
-├── PLAN.md                 # Original project brief and acceptance checklist
-├── hugo.toml               # Site config, params, SEO defaults
-├── content/                # Markdown front matter for the two pages
-│   ├── _index.md
-│   └── centreville-tech.md
+├── README.md
+├── hugo.toml                # Site config, params, SEO defaults, GA4 ID
+├── content/                 # Page front matter + markdown bodies
+│   ├── _index.md            # Home (uses layouts/index.html)
+│   ├── centreville-tech.md  # Services
+│   ├── faq.md               # FAQ (data lives in data/faq.yaml)
+│   ├── privacy.md           # Privacy policy (markdown body)
+│   └── terms.md             # Terms (markdown body)
+├── data/
+│   └── faq.yaml             # Single source of truth for FAQ Q&A
+│                            # (consumed by both page partial and FAQPage schema)
 ├── layouts/
-│   ├── _default/           # baseof.html, single.html
-│   ├── index.html          # Custom home (Detour) layout
-│   └── partials/           # head, header, footer, schema-*, page-centreville-tech
+│   ├── _default/
+│   │   ├── baseof.html      # Site shell
+│   │   └── single.html      # Dispatch by .File.BaseFileName
+│   ├── index.html           # Home page layout
+│   └── partials/
+│       ├── head.html        # Meta, OG, fonts, schema includes, GA4
+│       ├── header.html      # Sticky nav
+│       ├── footer.html      # 3-col grid, W-beam guardrail, legal links
+│       ├── google-analytics.html
+│       ├── page-centreville-tech.html
+│       ├── page-faq.html
+│       ├── page-legal.html  # Renders privacy.md and terms.md
+│       └── schema-*.html    # JSON-LD partials (8 files)
 └── static/
-    ├── css/main.css        # Single hand-written stylesheet (design system in :root)
-    ├── img/                # OG image, locally-hosted Simple Icons SVGs
+    ├── css/main.css         # Single stylesheet, design system in :root
+    ├── img/
+    │   ├── icons/           # Simple Icons SVGs (WordPress, PHP, MariaDB)
+    │   └── og-detour.svg    # Open Graph share image
     ├── favicon.svg
     └── robots.txt
 ```
 
 ## Design system
 
-`static/css/main.css` is organized around a token-driven design system declared at the top of the file in `:root`. Token groups:
+`static/css/main.css` is organized around CSS custom properties declared in `:root`. Components reference tokens; tokens are the single source of truth.
 
-- `--color-*` palette + shorthand aliases (`--orange`, `--asphalt`, etc.)
-- `--font-*` four font families (display / condensed / body / code)
-- `--fs-*` t-shirt scale + named display sizes
-- `--space-*` 9-step spacing scale
-- `--rule-*`, `--shadow-*`, `--radius-*` border treatments
-- `--card-*` card system (padding, gaps, dividers)
-- `--section-*` section vertical rhythm
-- `--btn-*` button system
+| Token group     | Purpose                                                       |
+| --------------- | ------------------------------------------------------------- |
+| `--color-*`     | Palette (orange, asphalt, yellow, concrete, highway-green)    |
+| `--font-*`      | Four families (display, condensed, body, code)                |
+| `--fs-*`        | T-shirt font scale + named display sizes                      |
+| `--space-*`     | 9-step spacing scale (`3xs` through `3xl`)                    |
+| `--rule-*`      | Border treatments (solid, thin, dashed)                       |
+| `--shadow-*`    | Hard offset shadows (default, hover, active)                  |
+| `--radius-*`    | Corner radii                                                  |
+| `--card-*`      | Card system (padding, gap, list-gap, divider)                 |
+| `--section-*`   | Section vertical rhythm                                       |
+| `--btn-*`       | Button padding, font size, border                             |
 
-To change the look site-wide, edit `:root`. To add a component, build it from the same tokens.
+To change the look site-wide: edit `:root`. To add a component: build it from the same tokens. Mobile cascade lives at the end of the file with token overrides at 800px / 600px / 420px breakpoints.
+
+## SEO and structured data
+
+Per-page `<title>`, meta description, canonical, OG, Twitter card. Auto-generated sitemap and robots.txt. JSON-LD per page (every block validates as parseable JSON):
+
+| Page             | JSON-LD types                                                            |
+| ---------------- | ------------------------------------------------------------------------ |
+| `/`              | `SoftwareApplication`, `HowTo`, `WebSite`, `Organization`                |
+| `/faq/`          | `FAQPage` (31 Q&A), `WebSite`, `Organization`, `BreadcrumbList`          |
+| `/centreville-tech/` | `ProfessionalService` + `OfferCatalog`, `WebSite`, `Organization`, `BreadcrumbList` |
+| `/privacy/`      | `WebPage`, `WebSite`, `Organization`, `BreadcrumbList`                   |
+| `/terms/`        | `WebPage`, `WebSite`, `Organization`, `BreadcrumbList`                   |
+
+The `SoftwareApplication` block on the home page declares `isBasedOn` referencing the upstream wp-buy plugin so search engines understand the fork relationship.
+
+## Analytics
+
+Google Analytics 4 is wired through `layouts/partials/google-analytics.html`. The measurement ID is `params.googleAnalyticsID` in `hugo.toml`. To rotate the property: change one line. To disable entirely: blank the param and the script stops being emitted.
 
 ## Theme
 
-Construction zone: DOT orange, asphalt black, reflective yellow, concrete page background. Stardos Stencil for headlines, Oswald for labels and tags, IBM Plex Sans for body. Real MUTCD highway-green-on-white reference markers for section labels. SVG signs and roads, no images. No em dashes anywhere in the rendered output.
-
-## SEO
-
-Per-page title, meta description, canonical, OG, Twitter card. Sitemap and robots.txt. JSON-LD per page:
-
-- Both pages: `WebSite` + `Organization` (Centreville Tech)
-- Home: `SoftwareApplication` (Detour plugin) with offers, requirements, feature list, license
-- Services: `ProfessionalService` with `hasOfferCatalog` + `BreadcrumbList`
+Construction zone: DOT orange, asphalt black, reflective yellow, concrete page background. Stardos Stencil for headlines, Oswald for labels and tags, IBM Plex Sans for body, system mono for code. Real MUTCD highway-green-on-white reference markers for section labels. Inline SVG signs, roads, barricades, and a W-beam guardrail in the footer. No bitmap images. No em dashes anywhere in the rendered output.
 
 ## Credits
 
-Detour is a fork of [All 404 Redirect to Homepage](https://wordpress.org/plugins/all-404-redirect-to-homepage/) by wp-buy, GPL-2.0-or-later. Icons in the requirements grid are [Simple Icons](https://simpleicons.org/) (MIT). Inline UI icons are Lucide-style line icons.
+Detour is a fork of [All 404 Redirect to Homepage](https://wordpress.org/plugins/all-404-redirect-to-homepage/) by wp-buy, GPL-2.0-or-later. The clearance grid icons are [Simple Icons](https://simpleicons.org/) (MIT). Inline UI icons are Lucide-style line icons. The epigraph in the Origin section quotes Dr. Gary North's [_The Calling_](https://www.garynorth.com/public/14369.cfm) (1981).
 
 Made with care in Alabama by [Centreville Tech](https://centrevilletech.com).
