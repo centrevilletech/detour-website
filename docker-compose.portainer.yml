@@ -1,6 +1,7 @@
 services:
   web:
     image: ${APP_IMAGE:-ghcr.io/centrevilletech/detour-website:latest}
+    container_name: detour-website
     pull_policy: always
     ports:
       - "${APP_HTTP_PORT:-8080}:80"
