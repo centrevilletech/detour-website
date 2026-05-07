@@ -14,7 +14,7 @@ keywords:
   - "Centreville Tech terms"
 ---
 
-These Terms govern your use of the website at detourwp.com (the "Site") and your use of the Detour WordPress plugin (the "Plugin"). The Site and the Plugin are operated by Centreville Tech LLC ("we", "our").
+These Terms govern your use of the website at detourwp.com (the “Site”) and your use of the Detour WordPress plugin (the “Plugin”). The Site and the Plugin are operated by Centreville Tech LLC (“we”, “our”).
 
 By using the Site or the Plugin, you agree to these Terms and to the [Privacy Policy](/privacy/). If you do not agree, do not use the Site or the Plugin.
 
@@ -30,7 +30,7 @@ The Site is the marketing and documentation site for the Detour WordPress plugin
 
 ## Disclaimer of warranties
 
-THE SITE AND THE PLUGIN ARE PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND FREEDOM FROM DEFECTS.
+THE SITE AND THE PLUGIN ARE PROVIDED “AS IS” AND “AS AVAILABLE” WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND FREEDOM FROM DEFECTS.
 
 We do not warrant that the Site will be available without interruption, that the Plugin will work in every WordPress environment, that the Plugin is free of bugs or security issues, that the redirect rules you configure will produce the SEO outcome you want, or that the data the Plugin collects (404 logs, hit counters) will be free of errors.
 
@@ -67,7 +67,7 @@ The Plugin is a tool. You are the operator. You are solely responsible for:
 - Backing up your WordPress database before installing or updating the Plugin
 - Verifying that redirect rules behave as intended on a staging environment before deploying them in production
 - Compliance with applicable law in your jurisdiction, including consumer protection law, advertising disclosure law, accessibility law, and search engine guidelines for redirects, cloaking, and content removal
-- Compliance with the privacy and data protection law that applies to your visitors when you use the Plugin's 404 log, which records IP addresses on your own server
+- Compliance with the privacy and data protection law that applies to your visitors when you use the Plugin’s 404 log, which records IP addresses on your own server
 
 ## Acceptable use of the Site
 
@@ -81,7 +81,7 @@ You agree not to:
 
 ## Third party services
 
-The Site loads Google Analytics 4 and Google Fonts in the visitor's browser, and the Site is registered with Google Search Console. The Plugin downloads page (GitHub) is operated by GitHub, Inc. The upstream plugin we forked from is hosted on the WordPress.org plugin directory. We are not responsible for the content, availability, terms, or behavior of these third party services.
+The Site loads Google Analytics 4 and Google Fonts in the visitor’s browser, and the Site is registered with Google Search Console. The Plugin downloads page (GitHub) is operated by GitHub, Inc. The upstream plugin we forked from is hosted on the WordPress.org plugin directory. We are not responsible for the content, availability, terms, or behavior of these third party services.
 
 ## No professional advice
 
