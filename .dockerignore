@@ -6,7 +6,6 @@ public
 dist
 out
 resources
-resources/_gen
 .hugo_build.lock
 .hugo_modules
 node_modules
@@ -17,5 +16,4 @@ tmp-*
 !.env.example
 Dockerfile
 docker-compose*.yml
-DOCKER_PORTAINER_DEPLOYMENT_PATTERN.md
 README.md
