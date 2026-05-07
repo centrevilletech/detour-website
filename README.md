@@ -92,6 +92,16 @@ Use `PORTAINER_CA_CERT` for a private or self-signed Portainer certificate. Use 
 
 Before build and deploy, CI runs TruffleHog and fails if runtime `.env` files are committed. Keep deployment knobs in GitHub Variables and credentials in GitHub Secrets.
 
+The Portainer stack expects the target Docker environment to already have the external proxy network:
+
+```yaml
+networks:
+  proxy-web:
+    external: true
+```
+
+Attach the web service to `proxy-web` in the Portainer compose file when routing through the shared proxy. Create that network on aldine before the first deploy if it does not already exist.
+
 ## Project layout
 
 ```
