@@ -1,0 +1,21 @@
+services:
+  web:
+    image: ${APP_IMAGE:-ghcr.io/centrevilletech/detour-website:latest}
+    pull_policy: always
+    ports:
+      - "${APP_HTTP_PORT:-8080}:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    deploy:
+      update_config:
+        order: start-first
+        parallelism: 1
+        failure_action: rollback
+      rollback_config:
+        order: start-first
+        parallelism: 1

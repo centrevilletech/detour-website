@@ -20,6 +20,14 @@ hugo server
 
 Then open <http://127.0.0.1:1313/>.
 
+Or run the same development server through Docker:
+
+```bash
+docker compose up
+```
+
+Then open <http://127.0.0.1:1313/>.
+
 ## Production build
 
 ```bash
@@ -28,11 +36,71 @@ hugo --minify
 
 Output is written to `public/`. Sitemap and robots.txt are generated automatically.
 
+To test the production container locally:
+
+```bash
+docker compose -f docker-compose.prod.yml up --build
+```
+
+Then open <http://127.0.0.1:8080/>.
+
+## Docker deployment
+
+GitHub Actions builds the site into a lightweight Nginx image and pushes it to GitHub Container Registry:
+
+```text
+ghcr.io/centrevilletech/detour-website
+```
+
+The deployment workflow runs only on `main` and uses Tailscale to reach Portainer on the private tailnet. No public SSH access is required, and no deployment credentials should be committed to this repository.
+
+Required GitHub Secrets:
+
+```text
+TS_OAUTH_CLIENT_ID
+TS_OAUTH_SECRET
+TS_OAUTH_TAGS
+TAILSCALE_DEPLOY_TARGET
+PORTAINER_URL
+PORTAINER_API_KEY
+PORTAINER_STACK_ID
+PORTAINER_ENDPOINT_ID
+```
+
+Optional GitHub Secret:
+
+```text
+PORTAINER_CA_CERT
+```
+
+Optional GitHub Variables:
+
+```text
+APP_HTTP_PORT
+PORTAINER_SKIP_TLS_VERIFY
+```
+
+Recommended values:
+
+```text
+TS_OAUTH_TAGS=tag:ci
+TAILSCALE_DEPLOY_TARGET=100.126.83.101
+PORTAINER_SKIP_TLS_VERIFY=false
+```
+
+Use `PORTAINER_CA_CERT` for a private or self-signed Portainer certificate. Use `PORTAINER_SKIP_TLS_VERIFY=true` only as a temporary staging fallback.
+
+Before build and deploy, CI runs TruffleHog and fails if runtime `.env` files are committed. Keep deployment knobs in GitHub Variables and credentials in GitHub Secrets.
+
 ## Project layout
 
 ```
 .
 ├── README.md
+├── Dockerfile              # Hugo build stage + Nginx runtime image
+├── docker-compose.yml      # Dockerized local Hugo dev server
+├── docker-compose.prod.yml # Local production-style container test
+├── docker-compose.portainer.yml # Stack file sent to Portainer
 ├── hugo.toml                # Site config, params, SEO defaults, GA4 ID
 ├── content/                 # Page front matter + markdown bodies
 │   ├── _index.md            # Home (uses layouts/index.html)

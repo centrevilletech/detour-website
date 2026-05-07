@@ -1,0 +1,19 @@
+services:
+  web:
+    image: ghcr.io/gohugoio/hugo:v0.157.0
+    command:
+      - server
+      - --bind=0.0.0.0
+      - --port=1313
+      - --baseURL=http://localhost:${APP_DEV_PORT:-1313}/
+      - --buildDrafts
+      - --buildFuture
+      - --disableFastRender
+      - --renderToMemory
+      - --poll=700ms
+      - --gc
+    working_dir: /src
+    volumes:
+      - .:/src
+    ports:
+      - "${APP_DEV_PORT:-1313}:1313"
