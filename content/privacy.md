@@ -13,7 +13,7 @@ keywords:
   - "Centreville Tech privacy"
 ---
 
-This Privacy Policy describes how Centreville Tech LLC ("we", "our") collects, uses, and shares information when you visit detourwp.com (the "Site"). It does not cover the Detour WordPress plugin itself, which makes no outbound network requests of its own and runs entirely on your own server. See the [FAQ](/faq/#privacy) for plugin-specific privacy answers.
+This Privacy Policy describes how Centreville Tech LLC (“we”, “our”) collects, uses, and shares information when you visit detourwp.com (the “Site”). It does not cover the Detour WordPress plugin itself, which makes no outbound network requests of its own and runs entirely on your own server. See the [FAQ](/faq/#privacy) for plugin-specific privacy answers.
 
 ## What we collect on this Site
 
@@ -21,9 +21,9 @@ When you visit the Site, we collect basic information through three third party 
 
 **Google Analytics 4** records page views, referrers, approximate location, browser, device, and on-page interactions. The data is associated with a Google identifier and aggregated across our visitors. We use it to understand which pages people read and which content is working.
 
-**Google Search Console** records the search queries that bring visitors to the Site, click-through rates, and indexing status. Search Console operates server-side via Google's index of our pages; it does not place a tracker in your browser.
+**Google Search Console** records the search queries that bring visitors to the Site, click-through rates, and indexing status. Search Console operates server-side via Google’s index of our pages; it does not place a tracker in your browser.
 
-**Google Fonts** serves the typefaces this Site uses (Stardos Stencil, Oswald, IBM Plex Sans). When a font loads, your browser makes a request to Google's servers, which means Google can see your IP address and the URL that requested the font.
+**Google Fonts** serves the typefaces this Site uses (Stardos Stencil, Oswald, IBM Plex Sans). When a font loads, your browser makes a request to Google’s servers, which means Google can see your IP address and the URL that requested the font.
 
 We do not run our own analytics, our own tracking pixels, or any other third party scripts beyond the three above.
 
@@ -36,7 +36,7 @@ Google Analytics sets cookies to identify returning visits and to aggregate sess
 If you would rather not be tracked, you have several options and we will not gate any content behind a tracker:
 
 - **Use a content blocker** such as uBlock Origin, AdGuard, Brave Shields, or Pi-hole. Google Analytics and Google Fonts are widely blocked by default in privacy-respecting setups. The Site renders correctly with a system fallback font when Google Fonts is blocked.
-- **Use Google's official Analytics opt-out** at [tools.google.com/dlpage/gaoptout](https://tools.google.com/dlpage/gaoptout).
+- **Use Google’s official Analytics opt-out** at [tools.google.com/dlpage/gaoptout](https://tools.google.com/dlpage/gaoptout).
 - **Use a browser that limits cross-site tracking by default**, such as Firefox, Safari, or Brave.
 
 The Site works without JavaScript and without web fonts.
@@ -65,7 +65,7 @@ By using the Site, you consent to the data collection described above. If you do
 
 - [Terms and Conditions](/terms/) for what governs your use of this Site and the Detour plugin.
 - [FAQ on plugin privacy](/faq/#privacy) for what the plugin itself does and does not collect.
-- The [Detour source code on GitHub](https://github.com/centrevilletech/detour) so you can audit the plugin's network behavior yourself.
+- The [Detour source code on GitHub](https://github.com/centrevilletech/detour) so you can audit the plugin’s network behavior yourself.
 
 ## Contact
 

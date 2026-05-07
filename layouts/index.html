@@ -67,7 +67,7 @@
   <div class="wrap">
     <span class="mile-marker">[ MM 01 / THE PROBLEM ]</span>
     <h2 id="problem-h" class="stencil">Every 404 is a lost customer.</h2>
-    <p class="lede">When a WordPress page disappears, the visitor does not file a polite bug report. They hit the back button. They never come back. You lose the click, the rank, and the chance to convert.</p>
+    <p class="lede">When a WordPress page disappears, the visitor doesn’t file a polite bug report. They hit the back button. They never come back. You lose the click, the rank, and the chance to convert.</p>
     <div class="stat-row">
       <div class="stat-card">
         <span class="stat-num">100%</span>
@@ -91,7 +91,7 @@
       <span class="mile-marker">[ MM 02 / THE REROUTE ]</span>
       <h2 id="solution-h" class="stencil">Detour catches the 404. You decide where the visitor goes.</h2>
       <p>Install the plugin, point it at a destination, and every dead URL on your site gets a second chance. Send them to the homepage. Send them to a category. Send a regex-matched bucket of legacy URLs straight to the matching new permalinks. Or return a clean 410 Gone for the stuff that should stay buried.</p>
-      <p>While that is happening, Detour writes every miss to an indexed log. Sortable, deduped per IP, fast even at a million rows. You finally see what is broken and can fix it from one screen.</p>
+      <p>While that’s happening, Detour writes every miss to an indexed log. Sortable, deduped per IP, fast even at a million rows. You finally see what’s broken and can fix it from one screen.</p>
     </div>
     <div class="solution-art" aria-hidden="true">
       <svg viewBox="0 0 360 240" focusable="false">
@@ -126,17 +126,17 @@
     <div class="origin-top">
       <div class="origin-text">
         <span class="mile-marker">[ MM 03 / ORIGIN STORY ]</span>
-        <h2 id="origin-h" class="stencil">We did not pave this road from scratch.</h2>
-        <p class="lede">Detour started as <a href="https://wordpress.org/plugins/all-404-redirect-to-homepage/" rel="noopener">All 404 Redirect to Homepage</a> by wp-buy, a free GPL plugin that thousands of WordPress sites still depend on. The core idea, catch a 404 and route the visitor somewhere useful, came from there. Credit where it is owed.</p>
-        <p>We forked it because we ran the original on production sites at scale and a lot of the cargo was not paying its way. Bundled ad code. Premium upgrade nags. Backlinks injected into the emails your customers were getting. A <code>.htaccess</code> rewrite that fired on every admin pageview. A 404 table that ground to a halt past seven figures.</p>
+        <h2 id="origin-h" class="stencil">We didn’t pave this road from scratch.</h2>
+        <p class="lede">Detour started as <a href="https://wordpress.org/plugins/all-404-redirect-to-homepage/" rel="noopener">All 404 Redirect to Homepage</a> by wp-buy, a free GPL plugin that thousands of WordPress sites still depend on. The core idea, catch a 404 and route the visitor somewhere useful, came from there. Credit where it’s owed.</p>
+        <p>We forked it because we ran the original on production sites at scale and a lot of the cargo wasn’t paying its way. Bundled ad code. Premium upgrade nags. Backlinks injected into the emails your customers were getting. A <code>.htaccess</code> rewrite that fired on every admin pageview. A 404 table that ground to a halt past seven figures.</p>
         <p>We rebuilt those parts. We kept the working ones. We put it back out under the same GPL-2.0-or-later license that let us start in the first place. The result respects the people who run the site and the people who land on it.</p>
 
         <aside class="epigraph" aria-label="Epigraph">
           <span class="epigraph__tag">THE ASSIGNMENT</span>
-          <p class="epigraph__quote">"Go where there is not much competition. Go where your presence in the field will elevate that field. Go where you will generate imitators. Go where you will have an opportunity to train others in their callings."</p>
+          <p class="epigraph__quote">“Go where there is not much competition. Go where your presence in the field will elevate that field. Go where you will generate imitators. Go where you will have an opportunity to train others in their callings.”</p>
           <cite class="epigraph__cite">Dr. Gary North, <a href="https://www.garynorth.com/public/14369.cfm" rel="noopener">The Calling</a> (1981)</cite>
         </aside>
-        <p class="epigraph-foot">That is the assignment we set ourselves. Build something that elevates the field, release it under a license that lets the next person fork and improve it, and let the codebase teach as it ships.</p>
+        <p class="epigraph-foot">That’s the assignment we set ourselves. Build something that elevates the field, release it under a license that lets the next person fork and improve it, and let the codebase teach as it ships.</p>
       </div>
       <aside class="origin-visual" aria-hidden="true">
         <svg viewBox="0 0 400 540" focusable="false" preserveAspectRatio="xMidYMid meet">
@@ -218,9 +218,9 @@
         <h3><span class="origin-tag origin-tag-out">REMOVED</span> What we ripped out</h3>
         <ul>
           <li>Bundled commercial JavaScript redistributed without a license. Replaced with a clean numeric stats panel.</li>
-          <li>Upsell banners, "Upgrade" admin notices, "More Plugins" cross-promotion, and outbound backlinks injected into email digests.</li>
-          <li>Dead code paths and broken helpers that depended on a <code>$mysql</code> global WordPress does not actually have.</li>
-          <li>A <code>.htaccess</code> write on every admin pageview, plus twelve "success" log entries that filled production error logs for no reason.</li>
+          <li>Upsell banners, “Upgrade” admin notices, “More Plugins” cross-promotion, and outbound backlinks injected into email digests.</li>
+          <li>Dead code paths and broken helpers that depended on a <code>$mysql</code> global WordPress doesn’t actually have.</li>
+          <li>A <code>.htaccess</code> write on every admin pageview, plus twelve “success” log entries that filled production error logs for no reason.</li>
         </ul>
       </div>
       <div class="origin-col origin-built">
@@ -260,7 +260,7 @@
             <path d="M8 12h8"/>
             <path d="M12 8v8"/>
           </svg>
-          <h4>What is added</h4>
+          <h4>What’s added</h4>
         </header>
         <p class="dropin-zone__lede">One new table for the per-URL rules engine.</p>
         <ul class="dropin-zone__list">
@@ -320,7 +320,7 @@
       </article>
       <article class="feature-card">
         <h3>Admin-bar widget</h3>
-        <p>Live redirect metrics in the WordPress admin bar. See traffic recovered without leaving the page you are working on.</p>
+        <p>Live redirect metrics in the WordPress admin bar. See traffic recovered without leaving the page you’re working on.</p>
       </article>
     </div>
   </div>
@@ -334,7 +334,7 @@
       <p>&ldquo;No tracking, no telemetry, no upgrade nags, no affiliate links, no backlink injection. GPL all the way down.&rdquo;</p>
       <cite>From the Detour README</cite>
     </blockquote>
-    <p class="philo-foot">The plugin is licensed {{ site.Params.licenseName }}. Read the source. Fork it. Send a pull request. There is no Pro tier waiting to upsell you.</p>
+    <p class="philo-foot">The plugin is licensed {{ site.Params.licenseName }}. Read the source. Fork it. Send a pull request. There’s no Pro tier waiting to upsell you.</p>
   </div>
 </section>
 
